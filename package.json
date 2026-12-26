@@ -1,0 +1,12 @@
+{
+	"name": "biome-orphan-servers-repro",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"repro": "node repro.mjs",
+		"repro:none": "node repro.mjs none"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12"
+	}
+}
