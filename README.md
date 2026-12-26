@@ -19,4 +19,14 @@ watcher recommended: proxies exited true, servers still running: 1
 watcher none: proxies exited true, servers still running: 0
 ```
 
-The script ends the servers it left behind. To test a build of your own, set `BIOME_EXE` to its `biome.exe`.
+`repro` ends the servers it left behind. To test a build of your own, set `BIOME_EXE` to its `biome.exe`.
+
+## One launcher, slow start
+
+`slow-start.ps1` starts a single `lsp-proxy` whose processes may use only 0.3% of the CPU, so the server starts slowly.
+It counts the servers started and those left after the launcher ends, and then ends them. With 2.6.12:
+
+```text
+round 1: launcher answered True, servers started at least 6, running while open 6, left after it ended 5
+round 2: launcher answered True, servers started at least 6, running while open 6, left after it ended 5
+```
